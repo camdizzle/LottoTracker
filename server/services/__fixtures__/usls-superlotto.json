@@ -1,0 +1,117 @@
+{
+  "game": {
+    "id": "superlotto-plus",
+    "name": "SuperLotto Plus (CA)",
+    "main": {
+      "count": 5,
+      "min": 1,
+      "max": 47
+    },
+    "special": {
+      "name": "Mega",
+      "count": 1,
+      "min": 1,
+      "max": 27
+    }
+  },
+  "count": 3,
+  "updated": "2026-12-19",
+  "disclaimer": "Unofficial data for informational use only. Verify with the official lottery.",
+  "draws": [
+    {
+      "date": "2026-12-19",
+      "main": [
+        12,
+        14,
+        26,
+        38,
+        44
+      ],
+      "special": [
+        4
+      ],
+      "prizes": [
+        {
+          "label": "5 + Mega",
+          "winners": 0,
+          "prize": "Jackpot",
+          "isJackpot": true
+        },
+        {
+          "label": "Match 5",
+          "winners": 4,
+          "prize": "$8,153",
+          "isJackpot": false
+        },
+        {
+          "label": "4 + Mega",
+          "winners": 12,
+          "prize": "$1,358",
+          "isJackpot": false
+        },
+        {
+          "label": "Match 4",
+          "winners": 256,
+          "prize": "$106",
+          "isJackpot": false
+        },
+        {
+          "label": "3 + Mega",
+          "winners": 450,
+          "prize": "$54",
+          "isJackpot": false
+        },
+        {
+          "label": "Match 3",
+          "winners": 11473,
+          "prize": "$10",
+          "isJackpot": false
+        },
+        {
+          "label": "2 + Mega",
+          "winners": 5854,
+          "prize": "$11",
+          "isJackpot": false
+        },
+        {
+          "label": "1 + Mega",
+          "winners": 29305,
+          "prize": "$2",
+          "isJackpot": false
+        },
+        {
+          "label": "Mega",
+          "winners": 44197,
+          "prize": "$1",
+          "isJackpot": false
+        }
+      ]
+    },
+    {
+      "date": "2026-12-16",
+      "main": [
+        7,
+        9,
+        23,
+        30,
+        41
+      ],
+      "special": [
+        25
+      ]
+    },
+    {
+      "date": "2026-12-12",
+      "main": [
+        1,
+        6,
+        8,
+        20,
+        46
+      ],
+      "special": [
+        23
+      ]
+    }
+  ]
+}

@@ -1,0 +1,327 @@
+{
+  "DrawGameId": 8,
+  "Name": "SuperLotto Plus",
+  "MostRecentDraw": {
+    "DrawNumber": 4144,
+    "DrawDate": "2026-12-19T08:00:00",
+    "DrawCloseTime": null,
+    "JackpotAmount": null,
+    "EstimatedCashValue": null,
+    "WinningNumbers": {
+      "0": {
+        "Number": "12",
+        "IsSpecial": false,
+        "Name": null
+      },
+      "1": {
+        "Number": "14",
+        "IsSpecial": false,
+        "Name": null
+      },
+      "2": {
+        "Number": "26",
+        "IsSpecial": false,
+        "Name": null
+      },
+      "3": {
+        "Number": "38",
+        "IsSpecial": false,
+        "Name": null
+      },
+      "4": {
+        "Number": "44",
+        "IsSpecial": false,
+        "Name": null
+      },
+      "5": {
+        "Number": "4",
+        "IsSpecial": true,
+        "Name": null
+      }
+    },
+    "Prizes": {
+      "1": {
+        "PrizeTypeDescription": "5 + Mega",
+        "Count": 0,
+        "Amount": 24000000,
+        "PrizeTypeMultipliers": null,
+        "TotalPayout": null
+      },
+      "2": {
+        "PrizeTypeDescription": "5",
+        "Count": 4,
+        "Amount": 8153,
+        "PrizeTypeMultipliers": null,
+        "TotalPayout": null
+      },
+      "3": {
+        "PrizeTypeDescription": "4 + Mega",
+        "Count": 12,
+        "Amount": 1358,
+        "PrizeTypeMultipliers": null,
+        "TotalPayout": null
+      },
+      "4": {
+        "PrizeTypeDescription": "4",
+        "Count": 256,
+        "Amount": 106,
+        "PrizeTypeMultipliers": null,
+        "TotalPayout": null
+      },
+      "5": {
+        "PrizeTypeDescription": "3 + Mega",
+        "Count": 450,
+        "Amount": 54,
+        "PrizeTypeMultipliers": null,
+        "TotalPayout": null
+      },
+      "6": {
+        "PrizeTypeDescription": "3",
+        "Count": 11473,
+        "Amount": 10,
+        "PrizeTypeMultipliers": null,
+        "TotalPayout": null
+      },
+      "7": {
+        "PrizeTypeDescription": "2 + Mega",
+        "Count": 5854,
+        "Amount": 11,
+        "PrizeTypeMultipliers": null,
+        "TotalPayout": null
+      },
+      "8": {
+        "PrizeTypeDescription": "1 + Mega",
+        "Count": 29305,
+        "Amount": 2,
+        "PrizeTypeMultipliers": null,
+        "TotalPayout": null
+      },
+      "9": {
+        "PrizeTypeDescription": "Mega",
+        "Count": 44197,
+        "Amount": 1,
+        "PrizeTypeMultipliers": null,
+        "TotalPayout": null
+      }
+    },
+    "WinningRetailers": [],
+    "RaceTime": null,
+    "DrawCloseDateTime": null
+  },
+  "PreviousDraws": [
+    {
+      "DrawNumber": 4144,
+      "DrawDate": "2026-12-19T08:00:00",
+      "DrawCloseTime": null,
+      "JackpotAmount": null,
+      "EstimatedCashValue": null,
+      "WinningNumbers": {
+        "0": {
+          "Number": "12",
+          "IsSpecial": false,
+          "Name": null
+        },
+        "1": {
+          "Number": "14",
+          "IsSpecial": false,
+          "Name": null
+        },
+        "2": {
+          "Number": "26",
+          "IsSpecial": false,
+          "Name": null
+        },
+        "3": {
+          "Number": "38",
+          "IsSpecial": false,
+          "Name": null
+        },
+        "4": {
+          "Number": "44",
+          "IsSpecial": false,
+          "Name": null
+        },
+        "5": {
+          "Number": "4",
+          "IsSpecial": true,
+          "Name": null
+        }
+      },
+      "Prizes": {
+        "1": {
+          "PrizeTypeDescription": "5 + Mega",
+          "Count": 0,
+          "Amount": 24000000,
+          "PrizeTypeMultipliers": null,
+          "TotalPayout": null
+        },
+        "2": {
+          "PrizeTypeDescription": "5",
+          "Count": 4,
+          "Amount": 8153,
+          "PrizeTypeMultipliers": null,
+          "TotalPayout": null
+        },
+        "3": {
+          "PrizeTypeDescription": "4 + Mega",
+          "Count": 12,
+          "Amount": 1358,
+          "PrizeTypeMultipliers": null,
+          "TotalPayout": null
+        },
+        "4": {
+          "PrizeTypeDescription": "4",
+          "Count": 256,
+          "Amount": 106,
+          "PrizeTypeMultipliers": null,
+          "TotalPayout": null
+        },
+        "5": {
+          "PrizeTypeDescription": "3 + Mega",
+          "Count": 450,
+          "Amount": 54,
+          "PrizeTypeMultipliers": null,
+          "TotalPayout": null
+        },
+        "6": {
+          "PrizeTypeDescription": "3",
+          "Count": 11473,
+          "Amount": 10,
+          "PrizeTypeMultipliers": null,
+          "TotalPayout": null
+        },
+        "7": {
+          "PrizeTypeDescription": "2 + Mega",
+          "Count": 5854,
+          "Amount": 11,
+          "PrizeTypeMultipliers": null,
+          "TotalPayout": null
+        },
+        "8": {
+          "PrizeTypeDescription": "1 + Mega",
+          "Count": 29305,
+          "Amount": 2,
+          "PrizeTypeMultipliers": null,
+          "TotalPayout": null
+        },
+        "9": {
+          "PrizeTypeDescription": "Mega",
+          "Count": 44197,
+          "Amount": 1,
+          "PrizeTypeMultipliers": null,
+          "TotalPayout": null
+        }
+      },
+      "WinningRetailers": [],
+      "RaceTime": null,
+      "DrawCloseDateTime": null
+    },
+    {
+      "DrawNumber": 4143,
+      "DrawDate": "2026-12-16T08:00:00",
+      "DrawCloseTime": null,
+      "JackpotAmount": null,
+      "EstimatedCashValue": null,
+      "WinningNumbers": {
+        "0": {
+          "Number": "7",
+          "IsSpecial": false,
+          "Name": null
+        },
+        "1": {
+          "Number": "9",
+          "IsSpecial": false,
+          "Name": null
+        },
+        "2": {
+          "Number": "23",
+          "IsSpecial": false,
+          "Name": null
+        },
+        "3": {
+          "Number": "30",
+          "IsSpecial": false,
+          "Name": null
+        },
+        "4": {
+          "Number": "41",
+          "IsSpecial": false,
+          "Name": null
+        },
+        "5": {
+          "Number": "25",
+          "IsSpecial": true,
+          "Name": null
+        }
+      },
+      "Prizes": {
+        "1": {
+          "PrizeTypeDescription": "5 + Mega",
+          "Count": 0,
+          "Amount": 23000000,
+          "PrizeTypeMultipliers": null,
+          "TotalPayout": null
+        },
+        "2": {
+          "PrizeTypeDescription": "5",
+          "Count": 0,
+          "Amount": 32055,
+          "PrizeTypeMultipliers": null,
+          "TotalPayout": null
+        },
+        "3": {
+          "PrizeTypeDescription": "4 + Mega",
+          "Count": 13,
+          "Amount": 1232,
+          "PrizeTypeMultipliers": null,
+          "TotalPayout": null
+        },
+        "4": {
+          "PrizeTypeDescription": "4",
+          "Count": 293,
+          "Amount": 91,
+          "PrizeTypeMultipliers": null,
+          "TotalPayout": null
+        },
+        "5": {
+          "PrizeTypeDescription": "3 + Mega",
+          "Count": 414,
+          "Amount": 58,
+          "PrizeTypeMultipliers": null,
+          "TotalPayout": null
+        },
+        "6": {
+          "PrizeTypeDescription": "3",
+          "Count": 12120,
+          "Amount": 9,
+          "PrizeTypeMultipliers": null,
+          "TotalPayout": null
+        },
+        "7": {
+          "PrizeTypeDescription": "2 + Mega",
+          "Count": 5666,
+          "Amount": 11,
+          "PrizeTypeMultipliers": null,
+          "TotalPayout": null
+        },
+        "8": {
+          "PrizeTypeDescription": "1 + Mega",
+          "Count": 27904,
+          "Amount": 2,
+          "PrizeTypeMultipliers": null,
+          "TotalPayout": null
+        },
+        "9": {
+          "PrizeTypeDescription": "Mega",
+          "Count": 40916,
+          "Amount": 1,
+          "PrizeTypeMultipliers": null,
+          "TotalPayout": null
+        }
+      },
+      "WinningRetailers": [],
+      "RaceTime": null,
+      "DrawCloseDateTime": null
+    }
+  ]
+}

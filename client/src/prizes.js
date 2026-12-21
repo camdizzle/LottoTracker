@@ -45,13 +45,22 @@ const TABLES = {
   superLotto: SL_PRIZES,
 };
 
-export function computePrize(game, whiteMatches, specialMatched, ticketMultiplier, drawMultiplier) {
+// drawPrizes: optional per-draw actual payouts ({ [key]: dollars }) that the
+// server stores for SuperLotto. When present for the ticket's tier, the real
+// amount is used; otherwise the estimate table applies and `estimated` is set.
+export function computePrize(game, whiteMatches, specialMatched, ticketMultiplier, drawMultiplier, drawPrizes = null) {
   const table = TABLES[game];
   if (!table) return { amount: 0 };
   const key = `${whiteMatches}_${specialMatched}`;
   const base = table[key];
   if (!base) return { amount: 0 };
   if (base.isJackpot) return { amount: 0, isJackpot: true };
+
+  if (game === 'superLotto') {
+    const actual = drawPrizes?.[key];
+    if (typeof actual === 'number' && actual > 0) return { amount: actual };
+    return { amount: base.amount, estimated: true };
+  }
 
   let mult = 1;
   if (game === 'megaMillions') {
@@ -83,7 +92,8 @@ export function evaluateTicket(ticket, result) {
     matchedWhite.length,
     specialMatched,
     ticket.multiplier,
-    result.multiplier
+    result.multiplier,
+    result.prizes
   );
   return { matchedWhite, specialMatched, prize };
 }

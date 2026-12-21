@@ -7,6 +7,7 @@ import {
   fetchMegaMillions,
   fetchPowerball,
   fetchSuperLotto,
+  slFetchStatus,
 } from './services/lottoApi.js';
 import {
   TICKET_PRICE_CENTS,
@@ -78,9 +79,8 @@ async function refreshResults() {
     lastFetched: Date.now(),
   };
   writeDb(db);
-  if (sl && sl.length === 0 && status.superLotto === 'ok') {
-    status.superLotto = 'ok (no draws returned)';
-  }
+  if (status.superLotto === 'ok') status.superLotto = slFetchStatus(sl);
+  if (sl?.length) console.log(`SL results from ${sl[0].source}`);
   return { results: db.results, status };
 }
 

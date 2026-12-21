@@ -29,8 +29,12 @@ A small family web app to track weekly lotto tickets and results for
 - Live results cached in `data/db.json` for **4 hours**, refreshed from:
   - NY Open Data for [Mega Millions](https://data.ny.gov/resource/5xaw-6ayf.json)
     and [Powerball](https://data.ny.gov/resource/d6yy-54nr.json).
-  - Unofficial CA Lottery endpoint for Super Lotto Plus (falls back gracefully
-    if the endpoint is unavailable).
+  - Super Lotto Plus: the [US Lottery Stats](https://uslotterystats.com/api/games/superlotto-plus/draws)
+    JSON feed (unofficial, primary; includes each draw's actual prize
+    payouts), falling back to the unofficial CA Lottery API. CA Lottery
+    rejects any User-Agent containing "lotto" (it answers with a fake 503
+    page), so the app sends no User-Agent there. If both fail, enter the
+    result manually in Admin.
 - Live ball preview in the admin ticket form as you type numbers.
 
 ## Getting Started
