@@ -10,6 +10,7 @@
     "dev:client": "npm --prefix client run dev",
     "build": "node scripts/clean-build.js && npm --prefix client install && npm --prefix client run build && node -e \"require('fs').mkdirSync('tmp',{recursive:true});require('fs').writeFileSync('tmp/restart.txt',Date.now().toString())\"",
     "start": "node app.js",
+    "test": "node --test server/services/lottoApi.test.js client/src/prizes.test.js",
     "postinstall": "npm --prefix client install"
   },
   "dependencies": {

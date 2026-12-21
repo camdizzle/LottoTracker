@@ -125,19 +125,91 @@ function parseWinningNumbers(raw) {
     .filter((n) => Number.isFinite(n));
 }
 
-function parseSLDraws(draws) {
+// A draw is only stored if its numbers are possible for SuperLotto Plus:
+// 5 distinct main numbers in 1–47, Mega in 1–27, and a YYYY-MM-DD date.
+// This keeps a misbehaving feed from overwriting good stored results.
+export function isValidSLDraw(draw) {
+  if (!draw || !/^\d{4}-\d{2}-\d{2}$/.test(draw.drawDate || '')) return false;
+  const w = draw.whiteNumbers;
+  if (!Array.isArray(w) || w.length !== 5 || new Set(w).size !== 5) return false;
+  if (!w.every((n) => Number.isInteger(n) && n >= 1 && n <= 47)) return false;
+  const m = draw.megaNumber;
+  return Number.isInteger(m) && m >= 1 && m <= 27;
+}
+
+// Maps a prize-tier label to the `${whiteMatches}_${megaMatched}` keys used
+// by the client's prize table. Accepts both sources' wording:
+// "5 + Mega", "Match 5" / "5", "Mega".
+export function slPrizeKey(label) {
+  const s = String(label ?? '').trim().toLowerCase();
+  if (s === 'mega') return '0_true';
+  const m = s.match(/^(?:match\s*)?([0-5])(\s*\+\s*mega)?$/);
+  if (!m) return null;
+  return `${m[1]}_${Boolean(m[2])}`;
+}
+
+// Builds { [prizeKey]: wholeDollars } from [label, amount] pairs. The
+// jackpot tier and unposted/non-numeric amounts are skipped. Returns
+// undefined when nothing usable is found, so the field is omitted.
+function buildSLPrizes(pairs) {
+  const prizes = {};
+  for (const [label, raw] of pairs) {
+    const key = slPrizeKey(label);
+    if (!key || key === '5_true') continue;
+    const amount = Number(String(raw ?? '').replace(/[$,\s]/g, ''));
+    if (Number.isFinite(amount) && amount > 0) prizes[key] = amount;
+  }
+  return Object.keys(prizes).length ? prizes : undefined;
+}
+
+function makeSLDraw(rawDate, nums, prizes, source) {
+  const draw = {
+    drawDate: stripTime(rawDate),
+    whiteNumbers: nums.slice(0, 5),
+    megaNumber: nums[5],
+    source,
+  };
+  if (prizes) draw.prizes = prizes;
+  return isValidSLDraw(draw) ? draw : null;
+}
+
+// CA Lottery API draws.
+export function parseSLDraws(draws) {
+  if (!Array.isArray(draws)) return [];
   return draws
     .map((d) => {
+      if (!d || typeof d !== 'object') return null;
       const rawDate = d.DrawDate || d.drawDate || d.Date;
       const nums = parseWinningNumbers(
         d.WinningNumbers || d.winningNumbers || d.Numbers
       );
       if (nums.length < 6) return null;
-      return {
-        drawDate: stripTime(rawDate),
-        whiteNumbers: nums.slice(0, 5),
-        megaNumber: nums[5],
-      };
+      const prizeEntries = d.Prizes && typeof d.Prizes === 'object'
+        ? Object.values(d.Prizes)
+        : [];
+      const prizes = buildSLPrizes(
+        prizeEntries.map((p) => [p?.PrizeTypeDescription, p?.Amount])
+      );
+      return makeSLDraw(rawDate, nums, prizes, 'calottery-api');
+    })
+    .filter(Boolean);
+}
+
+// US Lottery Stats feed: { draws: [{ date, main: [5], special: [1], prizes: [{ label, prize }] }] }
+export function parseUslsDraws(json) {
+  const draws = json && typeof json === 'object' ? json.draws : null;
+  if (!Array.isArray(draws)) return [];
+  return draws
+    .map((d) => {
+      if (!d || typeof d !== 'object') return null;
+      const main = Array.isArray(d.main) ? d.main : [];
+      const special = Array.isArray(d.special) ? d.special : [];
+      if (main.length !== 5 || special.length !== 1) return null;
+      const nums = [...main, ...special].map(Number);
+      const prizes = buildSLPrizes(
+        (Array.isArray(d.prizes) ? d.prizes : []).map((p) => [p?.label, p?.prize])
+      );
+      return makeSLDraw(d.date, nums, prizes, 'uslotterystats');
     })
     .filter(Boolean);
 }
