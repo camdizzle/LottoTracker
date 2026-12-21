@@ -272,3 +272,10 @@ export async function fetchSuperLotto() {
   }
   return [];
 }
+
+// Status string for the Admin refresh panel, which treats exactly 'ok' as
+// success. fetchSuperLotto never throws, so an empty result means every
+// source failed.
+export function slFetchStatus(draws) {
+  return draws?.length ? 'ok' : 'failed: no SuperLotto source returned valid draws';
+}

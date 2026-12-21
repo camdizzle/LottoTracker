@@ -7,6 +7,7 @@ import {
   parseUslsDraws,
   parseSLDraws,
   fetchSuperLotto,
+  slFetchStatus,
 } from './lottoApi.js';
 
 const fixture = (name) =>
@@ -201,4 +202,18 @@ test('both sources fail returns [] and never requests the game page', async () =
   const calls = stubFetch({ usls: fail, ca: fail });
   assert.deepEqual(await fetchSuperLotto(), []);
   assert.equal(calls.some((c) => c.url.includes('/draw-games/')), false);
+});
+
+// ─── Final review fix: Admin status ──────────────────────────────────────────
+
+test('slFetchStatus: success is exactly "ok" (Admin shows green only for "ok")', () => {
+  assert.equal(slFetchStatus(parseUslsDraws(uslsFixture)), 'ok');
+});
+
+test('slFetchStatus: no draws reads as a failure, not ok', () => {
+  for (const d of [[], null, undefined]) {
+    const s = slFetchStatus(d);
+    assert.notEqual(s, 'ok');
+    assert.match(s, /failed/i);
+  }
 });
