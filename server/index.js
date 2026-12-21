@@ -80,6 +80,8 @@ async function refreshResults() {
   writeDb(db);
   if (sl && sl.length === 0 && status.superLotto === 'ok') {
     status.superLotto = 'ok (no draws returned)';
+  } else if (sl?.length) {
+    status.superLotto = `ok (${sl[0].source})`;
   }
   return { results: db.results, status };
 }
