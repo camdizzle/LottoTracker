@@ -71,6 +71,14 @@ export default function TicketCard({ ticket, result, onDelete }) {
           ) : won ? (
             <div className="text-green-400 font-semibold">
               Won ${prize.amount.toLocaleString()}
+              {prize.estimated && (
+                <span
+                  className="text-slate-400 font-normal ml-1"
+                  title="Estimated — actual payout not posted yet"
+                >
+                  (est.)
+                </span>
+              )}
               <span className="text-slate-400 font-normal ml-2">
                 ({matchedWhite.length}/5{specialMatched ? ' + special' : ''})
               </span>
